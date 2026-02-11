@@ -1,0 +1,23 @@
+services:
+  geotiff-to-zim:
+    image: f3nici/geotiff2zim:latest
+    container_name: geotiff2zim
+    restart: no # Ensure it doesnt restart and try to remake the file.
+    environment:
+      - ZIM_NAME=fenicimaps
+      - ZIM_TITLE=Offline Maps
+      - ZIM_DESCRIPTION=Offline maps
+      - ZIM_CREATOR=fenici
+      - ZIM_PUBLISHER=f3nici
+      - ZIM_LANGUAGE=eng
+      - MIN_ZOOM=0
+      - MAX_ZOOM=18
+      - TILE_FORMAT=png
+      - NUM_PROCESSES=4 # Number of Cores to use (0 means all)
+      - GDAL_MEMORY=12 # Amount of RAM to use in GB
+    volumes:
+      # Location of all .tif files
+      - ./input:/data/input:ro
+      # Location you want the .zim file to be put
+      - ./output:/data/output
+networks: {}
